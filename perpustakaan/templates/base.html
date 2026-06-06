@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Perpustakaan Digital{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #f0f2f5; }
+
+        /* NAVBAR */
+        .top-navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 60px;
+            box-shadow: 0 2px 10px rgba(102,126,234,0.4);
+        }
+        .top-navbar .brand-text { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.3px; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px; min-width: 240px;
+            min-height: calc(100vh - 60px);
+            background: #1e1e2e;
+            padding-top: 1rem;
+        }
+        .sidebar .nav-section-label {
+            font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+            color: #6c7086; padding: 8px 20px 4px; text-transform: uppercase;
+        }
+        .sidebar .nav-link {
+            color: #cdd6f4; padding: 10px 20px; border-radius: 8px;
+            margin: 2px 10px; display: flex; align-items: center; gap: 10px;
+            font-size: 0.875rem; font-weight: 500; transition: all 0.2s;
+        }
+        .sidebar .nav-link:hover { background: #313244; color: #cba6f7; }
+        .sidebar .nav-link.active { background: linear-gradient(135deg, #667eea, #764ba2); color: white; box-shadow: 0 4px 12px rgba(102,126,234,0.4); }
+        .sidebar .nav-link i { font-size: 1rem; width: 20px; text-align: center; }
+        .sidebar-divider { border-color: #313244; margin: 8px 20px; }
+
+        /* MAIN CONTENT */
+        .main-content { flex: 1; padding: 24px; overflow-y: auto; }
+
+        /* CARDS */
+        .card { border: none; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .card-header { border-radius: 12px 12px 0 0 !important; border-bottom: 1px solid #f0f2f5; }
+
+        /* STAT CARDS */
+        .stat-card { border-radius: 12px; padding: 20px; color: white; position: relative; overflow: hidden; }
+        .stat-card .stat-icon { font-size: 3rem; opacity: 0.2; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+        .stat-card.blue  { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .stat-card.green { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .stat-card.orange{ background: linear-gradient(135deg, #f7971e, #ffd200); }
+
+        /* TABLES */
+        .table th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6c757d; }
+        .table td { vertical-align: middle; font-size: 0.875rem; }
+
+        /* BUTTONS */
+        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); border: none; }
+        .btn-primary:hover { background: linear-gradient(135deg, #5a6fd6, #6a3f96); border: none; }
+
+        /* BADGES */
+        .badge { font-weight: 500; font-size: 0.72rem; padding: 5px 10px; border-radius: 20px; }
+
+        /* ALERTS */
+        .alert { border: none; border-radius: 10px; font-size: 0.875rem; }
+
+        /* PAGE TITLE */
+        .page-title { font-size: 1.4rem; font-weight: 700; color: #1e1e2e; margin-bottom: 20px; }
+        .page-title i { margin-right: 8px; }
+    </style>
+</head>
+<body>
+{% if session.user_id %}
+
+<!-- TOP NAVBAR -->
+<nav class="top-navbar d-flex align-items-center justify-content-between px-4">
+    <div class="d-flex align-items-center gap-2 text-white">
+        <i class="bi bi-book-half fs-5"></i>
+        <span class="brand-text">Perpustakaan Digital</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 text-white">
+            <div style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+                <i class="bi bi-person-fill" style="font-size:0.9rem;"></i>
+            </div>
+            <div>
+                <div style="font-size:0.8rem;font-weight:600;line-height:1.2;">{{ session.username }}</div>
+                <div style="font-size:0.7rem;opacity:0.7;">{{ session.role | capitalize }}</div>
+            </div>
+        </div>
+        <a href="/logout" class="btn btn-sm" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);border-radius:8px;">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+        </a>
+    </div>
+</nav>
+
+<div class="d-flex">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="nav-section-label">Menu Utama</div>
+        <nav class="nav flex-column">
+            <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="/books" class="nav-link {% if request.path.startswith('/books') and 'add' not in request.path and 'edit' not in request.path %}active{% endif %}">
+                <i class="bi bi-journal-bookmark-fill"></i> Katalog Buku
+            </a>
+            <a href="/loans" class="nav-link {% if request.path == '/loans' %}active{% endif %}">
+                <i class="bi bi-receipt"></i> Riwayat Pinjam
+            </a>
+            <a href="/loans/borrow" class="nav-link {% if request.path == '/loans/borrow' %}active{% endif %}">
+                <i class="bi bi-plus-circle-fill"></i> Pinjam Buku
+            </a>
+        </nav>
+
+        {% if session.role == 'admin' %}
+        <hr class="sidebar-divider">
+        <div class="nav-section-label">Admin</div>
+        <nav class="nav flex-column">
+            <a href="/books/add" class="nav-link {% if '/books/add' in request.path %}active{% endif %}">
+                <i class="bi bi-plus-square-fill"></i> Tambah Buku
+            </a>
+        </nav>
+        {% endif %}
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        <i class="bi bi-{% if category == 'success' %}check-circle{% elif category == 'danger' %}x-circle{% elif category == 'warning' %}exclamation-triangle{% else %}info-circle{% endif %}-fill me-2"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+{% else %}
+<!-- GUEST LAYOUT -->
+<div style="min-height:100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container pt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content_guest %}{% endblock %}
+</div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

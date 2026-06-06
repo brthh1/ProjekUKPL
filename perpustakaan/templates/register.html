@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Register - Perpustakaan Digital{% endblock %}
+{% block content_guest %}
+<div class="d-flex align-items-center justify-content-center" style="min-height:100vh;">
+    <div style="width:100%;max-width:420px;padding:20px;">
+        <div class="text-center mb-4">
+            <div style="width:72px;height:72px;background:rgba(255,255,255,0.2);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                <i class="bi bi-person-plus-fill text-white" style="font-size:2rem;"></i>
+            </div>
+            <h3 class="text-white fw-bold mb-1">Buat Akun Baru</h3>
+            <p class="text-white" style="opacity:0.7;font-size:0.875rem;">Daftar untuk mulai meminjam buku</p>
+        </div>
+        <div class="card p-4">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:0.875rem;">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                        <input type="text" name="username" class="form-control border-start-0 ps-0" placeholder="Min. 3 karakter" required style="font-size:0.875rem;">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold" style="font-size:0.875rem;">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                        <input type="password" name="password" class="form-control border-start-0 ps-0" placeholder="Min. 6 karakter" required style="font-size:0.875rem;">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold" style="font-size:0.875rem;">Konfirmasi Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock-fill text-muted"></i></span>
+                        <input type="password" name="confirm_password" class="form-control border-start-0 ps-0" placeholder="Ulangi password" required style="font-size:0.875rem;">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    <i class="bi bi-person-check me-2"></i>Daftar Sekarang
+                </button>
+            </form>
+            <hr class="my-3">
+            <p class="text-center text-muted mb-0" style="font-size:0.8rem;">
+                Sudah punya akun? <a href="/login" class="text-decoration-none fw-semibold">Login di sini</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

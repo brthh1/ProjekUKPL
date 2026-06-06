@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Perpustakaan Digital{% endblock %}
+{% block content %}
+<div class="page-title"><i class="bi bi-grid-1x2-fill"></i>Dashboard</div>
+
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <p class="mb-1" style="font-size:0.8rem;opacity:0.85;">Total Buku</p>
+            <h2 class="fw-bold mb-0">{{ total_books }}</h2>
+            <small style="opacity:0.75;">Judul tersedia</small>
+            <i class="bi bi-journal-bookmark-fill stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <p class="mb-1" style="font-size:0.8rem;opacity:0.85;">Total Pengguna</p>
+            <h2 class="fw-bold mb-0">{{ total_users }}</h2>
+            <small style="opacity:0.75;">Terdaftar</small>
+            <i class="bi bi-people-fill stat-icon"></i>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card orange">
+            <p class="mb-1" style="font-size:0.8rem;opacity:0.85;">Peminjaman Aktif</p>
+            <h2 class="fw-bold mb-0">{{ active_loans }}</h2>
+            <small style="opacity:0.75;">Sedang dipinjam</small>
+            <i class="bi bi-receipt stat-icon"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Loans -->
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-4">
+        <span class="fw-semibold" style="font-size:0.9rem;"><i class="bi bi-clock-history me-2 text-primary"></i>Peminjaman Terbaru</span>
+        <a href="/loans" class="btn btn-sm" style="background:#f0f2ff;color:#667eea;font-size:0.78rem;">Lihat Semua</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead style="background:#fafbfc;">
+                <tr>
+                    <th class="ps-4">Peminjam</th>
+                    <th>Buku</th>
+                    <th>Tgl Pinjam</th>
+                    <th>Jatuh Tempo</th>
+                    <th class="pe-4">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for loan in recent_loans %}
+                <tr>
+                    <td class="ps-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;">
+                                <i class="bi bi-person-fill text-white" style="font-size:0.7rem;"></i>
+                            </div>
+                            {{ loan.username }}
+                        </div>
+                    </td>
+                    <td class="fw-semibold">{{ loan.title }}</td>
+                    <td>{{ loan.loan_date }}</td>
+                    <td>{{ loan.due_date }}</td>
+                    <td class="pe-4">
+                        {% if loan.status == 'active' %}
+                            <span class="badge" style="background:#e8f5e9;color:#2e7d32;">● Aktif</span>
+                        {% else %}
+                            <span class="badge" style="background:#f5f5f5;color:#757575;">✓ Dikembalikan</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5" class="text-center text-muted py-4">Belum ada peminjaman.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
